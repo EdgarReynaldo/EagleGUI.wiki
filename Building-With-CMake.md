@@ -22,6 +22,22 @@ First we need a source distribution of Eagle. Get it from the releases page or f
 </ul>
 </ol>
 
+After building Eagle, we will move on to installing it. 
+
+<h4>Installing Eagle</h4>
+On Windows with MinGW-W64 : 
+<pre>
+mingw32-make
+mingw32-make install
+</pre>
+
+On Linux with GCC : 
+<pre>
+make
+sudo make install
+sudo ldconfig
+</pre>
+
 <h5>Relevant links :</h5> 
 
 https://www.7-zip.org 
