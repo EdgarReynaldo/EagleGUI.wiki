@@ -5,17 +5,20 @@ So, enough about Eagle's history. What can it do for me you say? Well first we n
 
 Since there is only one backend for Eagle at this point (Allegro 5) we need a working Allegro 5 setup. You can use the official binaries for Allegro 5 on Windows, install using your favorite package manager on Linux, or build from source on any platform.
 
-Relevant links for Allegro 5 installation :
-https://github.com/liballeg/allegro5/releases
-http://members.allegro.cc/EdgarReynaldo/BuildA5.html
+Relevant links for Allegro 5 installation : 
+
+https://github.com/liballeg/allegro5/releases 
+
+http://members.allegro.cc/EdgarReynaldo/BuildA5.html 
 
 If you need further help installing Allegro 5, please refer to the official website http://www.liballeg.org .
 
 ### Building Eagle ###
 First, either download a binary package from Github on the releases page, or download a source package. You can also clone from GIT but ymmv as it is under development and may not be fully stable.
 
-Releases : https://github.com/EdgarReynaldo/EagleGUI/releases
-GIT      : https://github.com/EdgarReynaldo/EagleGUI.git
+Releases : https://github.com/EdgarReynaldo/EagleGUI/releases 
+
+GIT      : https://github.com/EdgarReynaldo/EagleGUI.git 
 
 If you choose GIT or a source package, see [[Building with CMake]]
 
