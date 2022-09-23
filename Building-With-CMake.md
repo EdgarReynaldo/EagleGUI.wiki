@@ -1,12 +1,24 @@
 ### How to build with CMake ###
 First we need a source distribution of Eagle. Get it from the releases page or from GIT as described in [[Getting Started]].
 
-1. Unpack the archive into an empty directory using 7z (http://www.7-zip.org). 
-2. Go to your command line and cd to the directory where you unpacked Eagle. 
-3. Enter the following commands : 
+<ol>
+<li>Unpack the archive into an empty directory using [7-zip](https://www.7-zip.org) .</li>
+<li>Go to your command line and cd to the directory where you unpacked Eagle. </li>
+<li>Enter the following commands : </li>
 <ol>
 <li>mkdir build</li>
 <li>cd build</li>
 <li>cmake -G "CMAKE GENERATOR NAME" ..</li>
 </ol>
-4. If all goes well, project files have been created and you are ready to build Eagle.
+<li>If all goes well, project files have been created and you are ready to build Eagle. </li>
+<li>If not, you may need to tweak some of the following CMake variables in cmake-gui or at the command line using -DVAR=VALUE</li>
+<ul>
+<li>CMAKE_BUILD_TYPE=[Debug | Release]</li>
+<li>CMAKE_INSTALL_PREFIX=PATH:/to/install/directory</li>
+<li>A5DEPDIR=PATH:/to/allegro/deps</li>
+<li>EAGLE_SHARED_LIBRARY_BUILD=[On|Off]</li>
+<li>EAGLE_STATIC_LIBRARY_BUILD=[On|Off]</li>
+<li>WANT_EXAMPLES=[On|Off]</li>
+</ul>
+</ol>
+
