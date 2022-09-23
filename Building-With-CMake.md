@@ -2,8 +2,7 @@
 First we need a source distribution of Eagle. Get it from the releases page or from GIT as described in [[Getting Started]].
 
 <ol>
-<li>Unpack the archive into an empty directory using 7-zip.</li> 
- https://www.7-zip.org 
+<li>Unpack the archive into an empty directory using 7-zip (link at bottom of page).</li> 
 <li>Go to your command line and cd to the directory where you unpacked Eagle. </li>
 <li>Enter the following commands : </li>
 <ol>
@@ -23,3 +22,8 @@ First we need a source distribution of Eagle. Get it from the releases page or f
 </ul>
 </ol>
 
+<h5>Relevant links :</h5> 
+
+https://www.7-zip.org 
+ 
+http://www.cmake.org 
