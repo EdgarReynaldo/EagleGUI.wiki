@@ -13,10 +13,12 @@ http://members.allegro.cc/EdgarReynaldo/BuildA5.html
 
 If you need further help installing Allegro 5, please refer to the official website http://www.liballeg.org .
 
-### Building Eagle ###
+### Installing Eagle ###
 First, either download a binary package from Github on the releases page, or download a source package. You can also clone from GIT but ymmv as it is under development and may not be fully stable.
 
 Releases : https://github.com/EdgarReynaldo/EagleGUI/releases 
+
+Installation is up to you. I recommend keeping Eagle separate from other libraries and installing the include and lib folders from the archive into their own directory which you set a search path for in your IDE or build tool. 
 
 GIT      : https://github.com/EdgarReynaldo/EagleGUI.git 
 
