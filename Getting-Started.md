@@ -24,5 +24,15 @@ GIT      : https://github.com/EdgarReynaldo/EagleGUI.git
 
 If you choose GIT or a source package, see [[Building with CMake]]
 
+Once you've got Eagle built and/or installed, take a look at the [[Tutorials]] page for a broad overview of some of the different parts of Eagle. 
+ 
+#### Documentation ####
+Docs are included in every release of Eagle in Compiled HTML Help format (CHM). You can also build the docs yourself using Doxygen and running the Doxyfile in the Doxybuild directory of the repository. This will produce the HTML help files used in building the CHM manual. 
 
-
+#### Getting help ####
+See docs/EagleFAQ.txt for some commonly asked questions about Eagle. If your question isn't answered there I have both a Discord channel and an IRC channel (I'm not always there, best way is to arrange a time to chat on Discord).
+ 
+Discord link : https://discord.gg/rVeqRB79DA 
+ 
+IRC link     : irc.libera.chat #Eagle
+ 
