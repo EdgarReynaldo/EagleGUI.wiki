@@ -34,7 +34,7 @@ What brings all the widgets and layouts together is the WidgetHandler class. You
  
 [[WidgetHandler Tutorial]]
  
-##### EventHandler Tutorial #####
+#### EventHandler Tutorial ####
 
 Now we need a way to wire everything together and make our gui responsive to events. This is where the EagleEventQueue comes in. It stores messages from widgets and GUIs and queues them together for the user along with all the system events like mouse and keyboard handling. Take a look at the EventHandler tutorial to learn more. 
   
