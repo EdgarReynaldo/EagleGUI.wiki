@@ -1,0 +1,61 @@
+### Graphics Context Tutorial ###
+Welcome to the graphics context tutorial for Eagle. This tutorial covers basic window creation and display, as well as loading fonts and images and displaying them on the screen. Follow along with the code in https://github.com/EdgarReynaldo/EagleGUI/blob/master/docs/src/EagleGraphicsContextTutorial.cpp .
+
+#### Window creation ####
+Window creation is easy and only takes a few parameters.
+This function is contained within the system class and as such you use an EagleSystem object pointer to access it. The signature is : 
+```
+   EagleGraphicsContext* EagleSystem::CreateGraphicsContext(std::string objname , int width , int height , int flags , int newx = -1 , int newy = -1);
+``` 
+objname is a string for the name of the window you will be creating. The object registry uses this name for reference later. 
+width and height are the size of the window in pixels. 
+flags comes from the EAGLE_DISPLAY_FLAGS enum and is referenced below. 
+newx and newy are the new x and y position of the window to use. Pass -1 for both to center the window, which is the default behavior. 
+
+```
+enum EAGLE_DISPLAY_FLAGS {
+   EAGLE_WINDOWED                    = 1 << 0, ///< Make this display windowed
+   EAGLE_FULLSCREEN                  = 1 << 1, ///< Make this display fullscreen
+   EAGLE_OPENGL                      = 1 << 2, ///< Use OpenGL for this display
+   EAGLE_DIRECT3D                    = 1 << 3, ///< Use Direct3D for this display
+   EAGLE_RESIZABLE                   = 1 << 4, ///< Make this display resizable (only works in windowed mode)
+   EAGLE_NOFRAME                     = 1 << 5, ///< Make this display frameless
+   EAGLE_GENERATE_EXPOSE_EVENTS      = 1 << 6, ///< Generate expose events on this display
+   EAGLE_OPENGL_3_0                  = 1 << 7, ///< Require OpenGL 3.0 or better
+   EAGLE_OPENGL_FORWARD_COMPATIBLE   = 1 << 8, ///< Require forward OpenGL compatibility
+   EAGLE_FULLSCREEN_WINDOW           = 1 << 9, ///< Make this display a full screen window
+   EAGLE_MINIMIZED                   = 1 << 10,///< Start this display minimized
+   EAGLE_USE_PROGRAMMABLE_PIPELINE   = 1 << 11,///< Provide your own shader pipeline for this display
+   NUM_EAGLE_DISPLAY_FLAGS           = 12
+};
+```
+For this example we will use an OpenGL window sized 800x600 centered on the screen by calling the following code : 
+
+```EagleGraphicsContext* win = sys->CreateGraphicsContext("Main window" , 800 , 600 , EAGLE_OPENGL | EAGLE_WINDOWED , -1 , -1);```
+ 
+In the graphics context tutorial code we next call ```EAGLE_ASSERT(win && win->Valid());``` to make sure the window was created successfully and is valid to draw on. After that we can do anything we want with the window. Here we will clear the screen to the default color black, flip the display, rest 3 seconds, clear the screen to white, flip the display, and rest 3 more seconds before continuing with the tutorial.
+```
+   /// Clear the window to the default color, which is black
+   win->Clear();
+   
+   /// Update the screen by flipping the display - nothing will be shown until FlipDisplay() is called
+   win->FlipDisplay();
+   
+   /// Wait 3 seconds so the window is visible
+   sys->Rest(3.0);
+   
+   /// Clear the window to a specified EagleColor - in this case white
+   win->Clear(EagleColor(255,255,255));
+   
+   /// Update the screen
+   win->FlipDisplay();
+   
+   /// Wait 3 seconds
+   sys->Rest(3.0);
+
+```
+
+
+
+
+
