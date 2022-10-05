@@ -55,6 +55,15 @@ In the graphics context tutorial code we next call ```EAGLE_ASSERT(win && win->V
 
 ```
 
+Now there are 3 main capabilities of an EagleGraphicsContext. Drawing, text, and images. We will cover the functions available for each here in this tutorial except for the extensive set of drawing functions, which can all be referenced in the manual. Text and fonts will be covered first, followed by images, and then a short set of drawing functions. 
+
+#### Loading fonts and drawing text ####
+
+
+#### Loading images and displaying them ####
+
+#### Drawing functions and screen output #####
+
 
 
 
