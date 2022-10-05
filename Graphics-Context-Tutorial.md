@@ -33,7 +33,19 @@ For this example we will use an OpenGL window sized 800x600 centered on the scre
 
 ```EagleGraphicsContext* win = sys->CreateGraphicsContext("Main window" , 800 , 600 , EAGLE_OPENGL | EAGLE_WINDOWED , -1 , -1);```
  
-In the graphics context tutorial code we next call ```EAGLE_ASSERT(win && win->Valid());``` to make sure the window was created successfully and is valid to draw on. After that we can do anything we want with the window. Here we will clear the screen to the default color black, flip the display, rest 3 seconds, clear the screen to white, flip the display, and rest 3 more seconds before continuing with the tutorial.
+In the graphics context tutorial code we next call ```EAGLE_ASSERT(win && win->Valid());``` to make sure the window was created successfully and is valid to draw on. After that we can do anything we want with the window. Here we will clear the screen to the default color black, flip the display, rest 3 seconds, clear the screen to white, flip the display, and rest 3 more seconds before continuing with the tutorial. 
+
+A short note on colors in Eagle ; they are quite simple. The constructors for an EagleColor are as follows : 
+```
+   ///< EagleColor constructor from r,g,b or r,g,b,a values
+   EagleColor(int red , int green , int blue , int alpha = 255);
+
+   ///< EagleColor constructor from floating point r,g,b or r,g,b,a values
+   EagleColor(float red , float green , float blue , float alpha = 1.0);
+```
+Each takes an rgb triplet and an optional alpha value, which defaults to full alpha, which is opaque. We will use EagleColor objects throughout Eagle. 
+ 
+Back to the tutorial code : 
 ```
    /// Clear the window to the default color, which is black
    win->Clear();
