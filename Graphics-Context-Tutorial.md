@@ -58,6 +58,49 @@ In the graphics context tutorial code we next call ```EAGLE_ASSERT(win && win->V
 Now there are 3 main capabilities of an EagleGraphicsContext. Drawing, text, and images. We will cover the functions available for each here in this tutorial except for the extensive set of drawing functions, which can all be referenced in the manual. Text and fonts will be covered first, followed by images, and then a short set of drawing functions. 
 
 #### Loading fonts and drawing text ####
+Before we can draw any text, we need a font. Eagle provides both a built in and a default font, in addition to user loaded fonts. To access the built in font or the default font, simply call their getter function on a window (graphics context). The built in font is an 8x8 monochrome font for basic screen output. The default font may be adjusted by changing the default font path, size, and flags before creating the window. 
+ 
+```   EagleFont* BuiltinFont();```
+ 
+```   EagleFont* DefaultFont();```
+ 
+To load a font from disk, use the GetFont function shown below : 
+ 
+```   EagleFont* GetFont(std::string file , int height , int fontflags = FONT_NORMAL , IMAGE_TYPE memflag = VIDEO_IMAGE);```
+ 
+In the tutorial code we load a font to display the classic "Hello World" text on the screen. 
+ 
+```   EagleFont* font = win->GetFont("Data/Fonts/English.ttf" , -40);```
+ 
+Eagle will throw an exception in debug mode if our font was not loaded and an error message will be displayed in the log. Next we need to draw the string. The available text drawing functions are as follows : 
+
+```
+   /**! @brief Draws the specified text horizontally left to right in color c at x,y using the specified font and alignment */
+   virtual void DrawTextString(EagleFont* font , std::string str , float x , float y , EagleColor c ,
+                               HALIGNMENT halign = HALIGN_LEFT ,
+                               VALIGNMENT valign = VALIGN_TOP)=0;
+
+   /**! @brief Draws the specified text vertically top to bottom in color c at x,y using the specified font and alignment */
+   virtual void DrawVTextString(EagleFont* font , std::string str , float x , float y , EagleColor c ,
+                               HALIGNMENT halign = HALIGN_LEFT ,
+                               VALIGNMENT valign = VALIGN_TOP , int letter_spacing = -1)=0;
+
+   /**! @brief Draws the specified multi-line text in color c at x,y using the specified font and alignment */
+   void DrawMultiLineTextString(EagleFont* font , std::string str , float x , float y , EagleColor c , float line_spacing ,
+                               HALIGNMENT halign = HALIGN_LEFT ,
+                               VALIGNMENT valign = VALIGN_TOP);
+
+```
+In our code we will use the standard DrawTextString function to draw text horizontally centered on the middle of the screen in white using the font we just loaded. 
+```
+   /// Clear the screen and display our hello world text
+   win->Clear();
+   win->DrawTextString(font , "Hello World" , 400 , 300 , EagleColor(255,255,255) , HALIGN_CENTER , VALIGN_CENTER);
+   win->FlipDisplay();
+   sys->Rest(3.0);
+
+```
+
 
 
 #### Loading images and displaying them ####
