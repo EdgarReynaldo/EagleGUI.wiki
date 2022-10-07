@@ -82,7 +82,7 @@ To load a font from disk, use the GetFont function shown below :
  
 In the tutorial code we load a font to display the classic "Hello World" text on the screen. 
  
-```   EagleFont* font = win->GetFont("Data/Fonts/English.ttf" , -40);```
+```   EagleFont* font = win->GetFont("Data/Fonts/English.ttf" , -160);```
  
 Eagle will throw an exception in debug mode if our font was not loaded and an error message will be displayed in the log. Next we need to draw the string. The available text drawing functions are as follows : 
 
