@@ -112,6 +112,7 @@ In our code we will use the standard DrawTextString function to draw text horizo
    sys->Rest(3.0);
 
 ```
+![image](https://user-images.githubusercontent.com/24416481/194590811-a5105192-d793-43a9-95b1-c541d5428002.png)
 
 
 
