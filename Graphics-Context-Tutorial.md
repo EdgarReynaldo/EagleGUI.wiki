@@ -113,10 +113,25 @@ In our code we will use the standard DrawTextString function to draw text horizo
 
 ```
 ![image](https://user-images.githubusercontent.com/24416481/194590811-a5105192-d793-43a9-95b1-c541d5428002.png)
-
-
-
+ 
 #### Loading images and displaying them ####
+Loading images is very simple and can be done using our window. The draw call is simple as well. 
+
+```
+   /// Image loading
+   EagleImage* bg = win->LoadImageFromFile("Data/Images/Stallions2.jpg");
+   EAGLE_ASSERT(bg && bg->Valid());
+   
+   /// Clear the window and draw our image
+   win->Clear();
+   win->Draw(bg , 0 , 0);
+   win->FlipDisplay();
+   sys->Rest(3.0);
+```
+The image shown is as below : 
+ 
+![image](https://user-images.githubusercontent.com/24416481/194766318-5519da7a-c850-427f-b481-7fe86e0ba5e2.png)
+
 
 #### Drawing functions and screen output #####
 
