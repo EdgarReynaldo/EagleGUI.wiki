@@ -131,11 +131,23 @@ Loading images is very simple and can be done using our window. The draw call is
 The image shown is as below : 
  
 ![image](https://user-images.githubusercontent.com/24416481/194766318-5519da7a-c850-427f-b481-7fe86e0ba5e2.png)
-
-
+ 
+Image drawing functions are covered in the headers here : 
+ 
+https://github.com/EdgarReynaldo/EagleGUI/blob/0pt8pt6/include/Eagle/GraphicsContext.hpp#L460-L535 
+ 
 #### Drawing functions and screen output #####
-
-
+Next we will cover some of the basic drawing functions. 
+ 
+As of Eagle 0pt8pt6 the following drawing functions are declared in EagleGraphicsContext.hpp on lines 313-458. 
+ 
+https://github.com/EdgarReynaldo/EagleGUI/blob/0pt8pt6/include/Eagle/GraphicsContext.hpp#L313-L458
+ 
+Example code is really not necessary, as all the drawing functions are aptly named as well as the parameters and they are explained in the headers.
+ 
+This concludes our basic graphics context tutorial. 
+ 
+ 
 
 
 
