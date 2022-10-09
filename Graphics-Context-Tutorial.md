@@ -1,5 +1,5 @@
 ### Graphics Context Tutorial ###
-Welcome to the graphics context tutorial for Eagle. This tutorial covers basic window creation and display, as well as loading fonts and images and displaying them on the screen. Follow along with the code in https://github.com/EdgarReynaldo/EagleGUI/blob/master/docs/src/EagleGraphicsContextTutorial.cpp .
+Welcome to the graphics context tutorial for Eagle. This tutorial covers basic window creation and display, as well as loading fonts and images and displaying them on the screen. Follow along with the code in https://github.com/EdgarReynaldo/EagleGUI/blob/0pt8pt6/examples/EagleGraphicsContextTutorial.cpp .
 
 #### Window creation ####
 Window creation is easy and only takes a few parameters.
