@@ -6,7 +6,39 @@ In this tutorial we will learn how to use the EagleEventListener, EagleEventSour
 The EagleEvent class is defined on lines 475-511 of Events.hpp and details what is contained inside every eagle event. 
  
 https://github.com/EdgarReynaldo/EagleGUI/blob/0pt8pt6/include/Eagle/Events.hpp#L475-L511
+ 
+```
+class EagleEvent {
 
+public :
+
+   EAGLE_EVENT_TYPE type;///< The event type
+
+   EagleEventSource* source;///< The event source
+
+   EagleGraphicsContext* window;///< The graphics window in focus during the event
+
+   double timestamp;///< The timestamp in seconds since program started, generated from ProgramTime::Now() - ProgramTime::Start()
+   
+   /**! @union EVENT_DATA
+    *   @brief A union to hold all the different event data types
+    */
+   union {
+      KEYBOARD_EVENT_DATA keyboard;// keycode display unicode modifiers repeat
+      MOUSE_EVENT_DATA mouse;// x y z w dx dy dz dw button display
+      JOYSTICK_EVENT_DATA joystick;// id stick axis button pos
+      TOUCH_EVENT_DATA touch;// display id x y dx dy primary
+      TIMER_EVENT_DATA timer;// source count
+      DISPLAY_EVENT_DATA display;// source x y width height orientation
+      ANIMATION_EVENT_DATA animation;
+      AUDIO_EVENT_DATA audio;
+      VIDEO_EVENT_DATA video;
+      WIDGET_EVENT_DATA widget;
+      NETWORK_EVENT_DATA* network;
+      USER_EVENT_DATA data;
+   };
+```
+ 
 The `EAGLE_EVENT_TYPE` enum is defined on lines 51-144 of Events.hpp and defines the possible event types an EagleEvent may have. 
  
 https://github.com/EdgarReynaldo/EagleGUI/blob/0pt8pt6/include/Eagle/Events.hpp#L51-L144 
