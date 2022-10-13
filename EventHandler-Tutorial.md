@@ -172,6 +172,8 @@ Mainly we are interested in HasEvent, TakeNextEvent, WaitForEvent, and Clear. If
 
 EagleEventHandlers have their own thread and are protected by a mutex, so you don't need to worry about race conditions caused by competing threads trying to access the queue at the same time. 
  
+### EagleEventHandler code tutorial ###
+ 
 Example code of how to use the EagleEventHandler class is as follows : 
 
 ```
