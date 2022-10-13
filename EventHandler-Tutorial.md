@@ -2,10 +2,42 @@
 In this tutorial we will learn how to use the EagleEventListener, EagleEventSource, and EagleEventHandler classes. First we will cover the EagleEventSource as it is the basis for all EagleEvents. After that we will show how to listen for events using the EagleEventListener, and then finally we will cover the EagleEventHandler event queue and how to handle events in our gui. First we need to define our EagleEvent class, as it is the basis of event communication in Eagle.
 
 #### EagleEvent ####
+ 
+The EagleEvent class is defined on lines 475-511 of Events.hpp and details what is contained inside every eagle event. 
+ 
+https://github.com/EdgarReynaldo/EagleGUI/blob/0pt8pt6/include/Eagle/Events.hpp#L475-L511
 
 The `EAGLE_EVENT_TYPE` enum is defined on lines 51-144 of Events.hpp and defines the possible event types an EagleEvent may have. 
  
 https://github.com/EdgarReynaldo/EagleGUI/blob/0pt8pt6/include/Eagle/Events.hpp#L51-L144 
+
+Once you know what kind of event it is, you can access the more specific event data held in the object. To check the event type, compare it with a specific event, or check the event group using one of the following functions : 
+
+https://github.com/EdgarReynaldo/EagleGUI/blob/0pt8pt6/include/Eagle/Events.hpp#L536-L544
+  
+```
+bool IsMouseEvent   (EagleEvent e);///< True if e is a mouse event
+bool IsKeyboardEvent(EagleEvent e);///< True if e is a keyboard event
+bool IsJoystickEvent(EagleEvent e);///< True if e is a joystick event
+bool IsTouchEvent   (EagleEvent e);///< True if e is a touch event
+bool IsDisplayEvent (EagleEvent e);///< True if e is a display event
+bool IsWidgetEvent  (EagleEvent e);///< True if e is a widget event
+bool IsNetworkEvent (EagleEvent e);///< True if e is a network event
+bool IsSystemEvent  (EagleEvent e);///< True if e is a system event
+bool IsUserEvent    (EagleEvent e);///< True if e is a user event
+```
+
+For example, if you get an EAGLE_EVENT_KEY_DOWN event, you know it is a keyboard event and you can access event.keyboard to see the following fields : 
+ 
+```
+struct KEYBOARD_EVENT_DATA {
+   int keycode;///< EAGLE_KEY_XXX
+   int unicode;///< UTF8
+   int modifiers;///< Modifiers held
+   bool repeat;///< If this is a keyboard repeat event
+```
+ 
+keycode is valid for KEY_DOWN and KEY_UP events, as well as the modifiers field. For EAGLE_EVENT_KEY_CHAR events, all fields are valid. 
  
 #### EagleEventSource ####
 The EagleEventSource class is defined at line 561 of Events.hpp . 
