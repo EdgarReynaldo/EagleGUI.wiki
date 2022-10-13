@@ -125,3 +125,57 @@ To stop receiving events call StopListeningTo and pass it the address of the obj
   
 #### EagleEventHandler ####
  
+The EagleEventHandler class combines both EagleEventSource and EagleEventListener to create a message chain that stores events from any objects it listens to and sends events to every object that listens to it. It is defined on lines 638-737 of Events.hpp. Public functions available to event sources and listeners are available to EagleEventHandlers as well. Other noteworthy functions are shown below : 
+ 
+https://github.com/EdgarReynaldo/EagleGUI/blob/0pt8pt6/include/Eagle/Events.hpp#L638-L737
+ 
+```
+   /// EagleEventHandler
+   
+   ///< Clears the event queue immediately, without handling any events
+   void Clear(EagleThread* thread = MAIN_THREAD);
+
+   ///< Pushes an event and responds to it. Does same thing as @ref RespondToEvent
+   void PushEvent(EagleEvent e , EagleThread* thread = MAIN_THREAD);
+
+   ///< True if there is an event in the queue
+   bool HasEvent(EagleThread* thread = MAIN_THREAD);
+
+   ///< Take the next event. The @ref EagleEvent may be @ref EAGLE_EVENT_NONE
+   EagleEvent TakeNextEvent(EagleThread* thread = MAIN_THREAD);
+
+   ///< Peek at the next event. The @ref EagleEvent may be @ref EAGLE_EVENT_NONE
+   EagleEvent PeekNextEvent(EagleThread* thread = MAIN_THREAD);
+
+   ///< Does not EmitEvent...merely adds the event to the front of the queue
+   ///< Allows you to 'put back' an event, but you should really be using @ref PeekNextEvent instead
+   ///< if you don't need to take the event, or you're not using it.
+   void InsertEventFront(EagleEvent e , EagleThread* thread = MAIN_THREAD);
+
+   /**! FilterEvents allows you to collect a filtered set of events from an event queue.
+    *   You may filter events by @ref EAGLE_EVENT_TYPE , @ref EagleEventSource pointer , or by both.
+    */
+   std::vector<EagleEvent> FilterEvents(EAGLE_EVENT_TYPE etype , EagleThread* thread = MAIN_THREAD);
+   std::vector<EagleEvent> FilterEvents(EagleEventSource* esrc , EagleThread* thread = MAIN_THREAD);
+   std::vector<EagleEvent> FilterEvents(EAGLE_EVENT_TYPE etype , EagleEventSource* esrc , EagleThread* thread = MAIN_THREAD);
+
+   /**! WaitForEvent will wait for an event to be received. You may listen for a specific @ref EAGLE_EVENT_TYPE, for
+    *   a specified duration, or you may wait indefinitely.
+    */
+   EagleEvent WaitForEvent(EagleThread* thread = MAIN_THREAD);
+   EagleEvent WaitForEvent(double timeout , EagleThread* thread = MAIN_THREAD);
+   EagleEvent WaitForEvent(EAGLE_EVENT_TYPE type , EagleThread* thread = MAIN_THREAD);
+};
+```
+
+Mainly we are interested in HasEvent, TakeNextEvent, WaitForEvent, and Clear. If the handler has an event in the queue, HasEvent will return true, at which point you can call TakeNextEvent to get the oldest event in the queue. Clear clears all events from the queue, and WaitForEvent will wait the specified amount of time until an event is received by the queue.
+
+EagleEventHandlers have their own thread and are protected by a mutex, so you don't need to worry about race conditions caused by competing threads trying to access the queue at the same time. 
+ 
+Example code of how to use the EagleEventHandler class is as follows : 
+
+```
+
+```
+ 
+ 
