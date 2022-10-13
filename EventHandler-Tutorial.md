@@ -3,7 +3,7 @@ In this tutorial we will learn how to use the EagleEventListener, EagleEventSour
 
 #### EagleEvent ####
 
-The `EAGLE_EVENT_TYPE` enum is defined on lines 51-144 of Events.hpp and defines the possible event types an EagleEvent may have. 1
+The `EAGLE_EVENT_TYPE` enum is defined on lines 51-144 of Events.hpp and defines the possible event types an EagleEvent may have. 
  
 https://github.com/EdgarReynaldo/EagleGUI/blob/0pt8pt6/include/Eagle/Events.hpp#L51-L144 
  
