@@ -18,6 +18,8 @@ The next most important class in Eagle is the EagleGraphicsContext base class. B
  
 Next comes the GUI tutorial. There are three main components to the GUI in Eagle. A widget, a layout, and a widget handler. Widgets are the meat and potatoes of the GUI in Eagle and handle all the nitty gritty details of handling input and turning it into graphics. 
 
+[[GUI Tutorial]]
+
 ##### Widget Tutorial #####
   
 [[Widget Tutorial]]
