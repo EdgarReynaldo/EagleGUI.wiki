@@ -1,0 +1,3 @@
+### Intro ###
+
+The WidgetHandler class in Eagle handles all the mundane task of getting graphics, input, and updates from the widgets it holds. Normally when you want to run a WidgetHandler you will call WidgetBase class functions that have been overridden by the WidgetHandler. WidgetHandler handles widgets z-order, redraw flags and dirty rectangles in the GUI. It handles dispatching display, events, and updates to all the widgets it holds.
