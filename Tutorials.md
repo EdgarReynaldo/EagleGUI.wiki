@@ -21,7 +21,8 @@ Next comes the GUI tutorial. There are three main components to the GUI in Eagle
 [[GUI Tutorial]]
 
 ##### Widget Tutorial #####
-  
+Widgets are the meat and potatoes of the GUI system. They are semi-autonomous objects that are handled and managed by the WidgetHandler class. See the widget tutorial for details.
+
 [[Widget Tutorial]]
 
 ##### Layout Tutorial #####
