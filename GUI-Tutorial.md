@@ -11,4 +11,13 @@ Widgets have a CSS Box layout, an Inner and an Outer Area. The outer area is dra
 See the [[Widget Tutorial]] for detailed information about the WidgetBase class.
 
 #### WidgetHandler class ####
-The WidgetHandler class automates most everything in the GUI for you. All you have to do is make sure to pass events to the WidgetHandler and make sure it has an area set. The default area of a WidgetHandler is 0x0.
+The WidgetHandler class automates most everything in the GUI for you. All you have to do is make sure to pass events to the WidgetHandler and make sure it has an area set. The default area of a WidgetHandler is 0x0. WidgetHandlers have both a background (solid or image based) and a graphics buffer. Double buffering is default, but you may run the WidgetHandler in full redraw mode as well, skipping the dirty rectangle checks. The default layout of a WidgetHandler is a DumbLayout object, which merely tracks the position of widgets. When using the default layout, you must set the position of the widgets yourself. To make it easier, try one of the pre-made layouts.
+
+See the [[WidgetHandler Tutorial]] for detailed workings of the WidgetHandler class and objects.
+
+#### LayoutBase class ####
+In Eagle placement and position of widgets is controlled (or ignored) by the derived class objects of the LayoutBase class.
+
+
+See the [[Layout Tutorial]] for details on the specifics of the LayoutBase class and it's derived classes.
+
