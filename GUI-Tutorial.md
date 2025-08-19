@@ -16,8 +16,7 @@ The WidgetHandler class automates most everything in the GUI for you. All you ha
 See the [[WidgetHandler Tutorial]] for detailed workings of the WidgetHandler class and objects.
 
 #### LayoutBase class ####
-In Eagle placement and position of widgets is controlled (or ignored) by the derived class objects of the LayoutBase class.
-
+In Eagle placement and position of widgets is controlled (or ignored) by the derived class objects of the LayoutBase class. Some layouts are dumb, some are more complicated. Some set the position and size of the widgets they hold and some do not. Read about the individual layout derived classes to get a grasp of the layouts possible in Eagle. Layouts include flowbox, vbox, hbox, menu, drop down lists, grid, listbox, pin, relative, scrollbar, scroller, scrollarea, a simple table, splitters, and sticky layouts.
 
 See the [[Layout Tutorial]] for details on the specifics of the LayoutBase class and it's derived classes.
 
