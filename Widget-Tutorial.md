@@ -14,4 +14,12 @@ First we should look at the public methods in the ``WidgetBase`` class. These ar
 ````
 These 3 functions are common to all widgets, and since a WidgetHandler and a LayoutBase inherit from WidgetBase, they have these functions as well. Generally you only call these functions on the top level WidgetHandler object.
 
+HandleEvent is how the widget reacts to events in the system. Pass the event into the widget and it will change it's state accordingly.
+
+Update passes time in your widget so that it may be animated.
+
+Display draws the widget at the specified position on the window.
+
+
+
 ## Create Widgets
