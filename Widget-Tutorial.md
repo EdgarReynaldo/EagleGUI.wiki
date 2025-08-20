@@ -12,13 +12,13 @@ First we should look at the public methods in the ``WidgetBase`` class. These ar
                          ///< flags specified by @ref DIALOG_RETURN_VALUE
    void Display(EagleGraphicsContext* win , int xpos , int ypos);///< Displays the specified widget on the graphics window at x,y
 ````
-These 3 functions are common to all widgets, and since a WidgetHandler and a LayoutBase inherit from WidgetBase, they have these functions as well. Generally you only call these functions on the top level WidgetHandler object.
+These 3 functions are common to all widgets, and since a WidgetHandler and a LayoutBase inherit from WidgetBase, they have these functions as well. Generally you only call these functions on the top level WidgetHandler object and it will handle the details of passing the event, updating, and drawing all the widgets it holds.
 
-HandleEvent is how the widget reacts to events in the system. Pass the event into the widget and it will change it's state accordingly.
+HandleEvent is how the widget reacts to events in the system. Pass the event into the widget and it will change it's state accordingly. See the [[EventHandler Tutorial]] for details on events.
 
 Update passes time in your widget so that it may be animated.
 
-Display draws the widget at the specified position on the window.
+Display draws the widget at the specified position on the window. The widget's stored position will be added to the coordinates passed.
 
 
 
