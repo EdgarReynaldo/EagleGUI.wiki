@@ -44,8 +44,21 @@ You may set the focus directly by using the following function :
 ```
 Pass the specified `widget` and it will be given the focus. This makes it last in the drawing list and first in the input list.
 
+### Drawing helper functions ###
+```   /// Helper functions
+   void PerformFullRedraw(EagleGraphicsContext* win);///< Perform a full redraw, ignoring and clearing redraw flags
+   void PerformPartialRedraw(EagleGraphicsContext* win);///< Perform a partial redraw of the widgets and bg areas that are dirty
 
+   void DrawBuffer(EagleGraphicsContext* win);///< Draws the buffer
+   void DrawToWindow(EagleGraphicsContext* win , int xpos , int ypos);///< Draws the buffer to the window drawing target
 
+   virtual void SetBackgroundColor(const EagleColor color);///< Set the background color
+
+   void AlwaysClear(bool always) {always_clear = always;SetRedrawFlag();}
+   
+   void SetFullRedraw();///< Call to fully redraw everything
+```
+Normally you don't need to call PerformFullRedraw or PerformPartialRedraw because the widget handler handles redraw by itself, using dirty rectangles. `DrawBuffer` and `DrawToWindow` are only helper functions. Drawing is normally managed by calling `Display`. You may set the background color of the widget handler's buffer by calling `SetBackgroundColor`. If you are an advanced user and you don't want to use dirty rectangles you may pass true to the `AlwaysClear` function. `SetFullRedraw` will set full redraw for one drawing cycle only.
 
 
 
