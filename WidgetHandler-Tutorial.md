@@ -28,6 +28,23 @@ That sums up the basic setup functions for your WidgetHandler. We will now move 
 
 You may add a widget to your handler by using AddWidget or by using the stream in operator. The stream operator will work on either a widget reference or pointer. RemoveWidget removes a specific widget specified by the `widget` parameter, and `ClearLayout` will remove all widgets from the handler and its layout.
 
+### Changing the focus ###
+You can change which widget has the focus by using the following functions :
+```
+   /// The focus cycling functions will only function if this is the top level widget handler
+   void CycleFocusForward();///< Like pressing the tab key
+   void CycleFocusBackward();///< Like pressing shift tab
+```
+These two functions will shift the focus by one index either forward or backward. Default shortcut keys to these functions are TAB and SHFT-TAB.
+
+You may set the focus directly by using the following function : 
+
+```
+   bool GiveWidgetFocus(WidgetBase* widget , bool notify_parent = true);///< Give widget the focus. notify_parent is for internal use only
+```
+Pass the specified `widget` and it will be given the focus. This makes it last in the drawing list and first in the input list.
+
+
 
 
 
