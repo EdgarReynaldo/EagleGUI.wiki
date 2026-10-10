@@ -33,7 +33,27 @@ virtual int  PrivateCheckInputs();
 virtual int  PrivateUpdate();
 virtual void PrivateDisplay();
 ```
-These protected functions are called by the public interface given in WidgetBase above^. ```HandleEvent``` calls both PrivateHandleEvent and PrivateCheckInputs. There are two functions available to override as you will want to respond to events in the gui otherwise they will do nothing robustly until you do. PrivateUpdate is for you to update any objects in your widget based on the time passed in the gui. PrivateDisplay is where you tell your new widget how to draw itself.
+These protected functions are called by the public interface given in WidgetBase above^. ```HandleEvent``` calls both PrivateHandleEvent and PrivateCheckInputs. There are two functions available to override as you will want to respond to events in the gui otherwise they will do nothing robustly until you do. PrivateUpdate is for you to update any objects in your widget based on the time passed in the gui. PrivateDisplay is where you tell your new widget how to draw itself. These functions control the behavior and appearance of your widgets.
+
+### Sizing and dimensions
+
+Ordinarily a layout will take care of this for us if you set the preferred size for the widget. Some layouts resize their widgets, others simply move them about. Read about your preferred layout before using. Also, layouts are widgets, so layouts can hold layouts. This is how you will design your gui. With a combination of size tips and layouts. The WidgetMover class can also move a widget real time in the gui while staying out of sight offscreen. The WidgetMover can also send out drag and drop events if you are looking for that kind of ability in your gui. Now that we've discussed the automatic layout positioning, we need to discuss moving widgets manually. The functions below allow us to do just that : 
+
+```
+   void SetWidgetArea(WIDGETAREA area , bool notify_layout = true);///< Totally overwrites area if layout allows
+   void SetWidgetArea(Rectangle oarea , bool notify_layout = true);///< Preserves CSS box areas as best as possible
+...
+   virtual void SetPreferredSize(int pw = 0 , int ph = 0);///< 0 indicates there is no preference for this dimension , -1 indicates they want max size
+```
+
+The first area setting function allows you to set the CSS box model used for the widget along with its area. The function that takes a Rectangle will attempt to preserve any existing CSS areas like the border, margin, and padding used for the widget. The CSS areas will remain the same. There are some additional functions for working with the size of your widgets. You can get a widget's size and WIDGETAREA or Rectangle.
+
+```
+   WIDGETAREA GetWidgetArea() const;///< Returns the widget area used by this widget
+   Rectangle OuterArea() const;///< Returns the widget's outer rectangle
+   Rectangle InnerArea() const;///< Returns the widget's inner rectangle
+```
+
 
 
 
