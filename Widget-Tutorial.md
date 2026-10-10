@@ -23,3 +23,17 @@ Display draws the widget at the specified position on the window. The widget's s
 
 
 ## Create Widgets
+
+The 4 most common actions taken by a new widget call the protected version of functions above^. They are protected in WidgetBase, but you can overload them in derived class widgets. The 4 functions you will possibly want to override are : 
+
+```
+protected :
+virtual int  PrivateHandleEvent();
+virtual int  PrivateCheckInputs();
+virtual int  PrivateUpdate();
+virtual void PrivateDisplay();
+```
+These protected functions are called by the public interface given in WidgetBase above^. ```HandleEvent``` calls both PrivateHandleEvent and PrivateCheckInputs. There are two functions available to override as you will want to respond to events in the gui otherwise they will do nothing robustly until you do. PrivateUpdate is for you to update any objects in your widget based on the time passed in the gui. PrivateDisplay is where you tell your new widget how to draw itself.
+
+
+
