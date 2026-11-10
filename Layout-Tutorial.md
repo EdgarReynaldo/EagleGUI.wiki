@@ -28,8 +28,27 @@ Here is "Eagle/Layouts.hpp" :
 #include "Eagle/Gui/Layout/SimpleTable.hpp"
 
 ```
+All layouts derive from Layoutbase and support adding, resizing, and removing widgets. Not all layouts support repositioning or resizing of widgets though, it depends on how they handler their widgets.
 
-DumbLayout is just that. It neither positions nor sizes the widgets you add to it. All layouts derive from Layoutbase and support adding, resizing, and removing widgets. Not all layouts support repositioning or resizing of widgets though, it depends on how they handler their widgets. PinLayout supports placing widgets on Pins, or pinned areas a widget would be if the layout was resized. It allows for both absolute and relative positioning. NPLayout is a nine patch layoyut for nine patch buttons where there are nine images used for each cell of a button widget. FlowLayout is based on the CSS3 FlexBox and supports anchor corners, horizontal and vertical alignment of widgets and flexible sizes and arrangements depended on a widget's PreferredSize. GridLayout supports a strict grid positioning and sizing mechanism that forms the widgets to the grid cells. ClassicMenuLayout is a GridLayout with extra frills and lets you create menus. RelativeLayout is probably my favorite layout and allows you to place relative locations for your widgets.
+DumbLayout is just that. It neither positions nor sizes the widgets you add to it. You must position and size your widgets yourself.
+
+PinLayout supports placing widgets on Pins, or pinned areas a widget would be if the layout was resized. It allows for both absolute and relative positioning. 
+
+NPLayout is a nine patch layout for nine patch buttons where there are nine images used for each cell of a button widget. 
+
+FlowLayout is based on the CSS3 FlexBox and supports anchor corners, horizontal and vertical alignment of widgets and flexible sizes and arrangements dependent on a widget's PreferredSize.
+
+GridLayout supports a strict grid positioning and sizing mechanism that forms the widgets to the grid cells.
+
+ClassicMenuLayout is a GridLayout with extra frills and lets you create menus. 
+
+RelativeLayout is probably my favorite layout and allows you to place relative locations for your widgets.
+
+DropDownList is just that, a listbox with scrolling capability that is shown when a listbox is activated.
+
+ListBox uses a GridLayout with scrollers.
+
+TwoWaySplitter is a multi pane widget that holds two widgets and controls a sizing bar placed between them either horizontally or vertically.
 
 
 
