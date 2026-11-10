@@ -4,4 +4,11 @@ Here we dive headfirst into understanding layouts and how they affect our widget
 
 Our LayoutBase class is defined in [Eagle/Gui/Layout/Layout.hpp](https://github.com/EdgarReynaldo/EagleGUI/blob/master/include/Eagle/Gui/Layout/Layout.hpp) See the header for full details of what LayoutBase can do and what that means for the derived layout classes.
 
-[text](url)
+We covered some of the methods of the Layout class in the [[WidgetHandler Tutorial]], specifically AddWidget, which adds the widget to the first unused slot in the layout or expands it by one if there are no unused slots. Here we discuss PlaceWidget, which also takes a parameter for the slot to place the widget in. To make slots available, call Resize with the maximum number of widgets to hold onto. You can also call RemoveWidget to remove a widget by its address.
+
+
+
+
+
+
+
