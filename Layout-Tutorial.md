@@ -6,6 +6,9 @@ Our LayoutBase class is defined in [Eagle/Gui/Layout/Layout.hpp](https://github.
 
 We covered some of the methods of the Layout class in the [[WidgetHandler Tutorial]], specifically AddWidget, which adds the widget to the first unused slot in the layout or expands it by one if there are no unused slots. Here we discuss PlaceWidget, which also takes a parameter for the slot to place the widget in. To make slots available, call Resize with the maximum number of widgets to hold onto. You can also call RemoveWidget to remove a widget by its address, or ClearWidgets to remove them all. You may insert a widget into the layout as well using InsertWidget. InsertWidget takes a parameter for the slot to insert AFTER. EmptyWidgetSlot will empty a widget by address or slot and rearranges the widgets in the layout by moving them left one slot. Be aware this resizes your layout by -1. You can use EmptyWidgetSlot, and InsertWidget to dynamically resize your layout. Some times the order of the layout matters to the layout. Read more about the specific layouts in their headers. #include "Eagle.hpp" will include "Gui/Layouts.hpp" which includes all the layouts available in Eagle.
 
+To safely request a widget area from a layout use RequestWidgetArea. It will give you back the Rectangle it would place that widget in if it was added to the layout.
+
+Here is "Eagle/Layouts.hpp" : 
 ```
 #include "Eagle/Gui/Layout/Layout.hpp"
 
@@ -25,6 +28,8 @@ We covered some of the methods of the Layout class in the [[WidgetHandler Tutori
 #include "Eagle/Gui/Layout/SimpleTable.hpp"
 
 ```
+
+DumbLayout is just that. It neither positions nor sizes the widgets you add to it. All layouts derive from Layoutbase and support adding, resizing, and removing widgets. Not all layouts support repositioning or resizing of widgets though, it depends on how they handler their widgets. PinLayout supports placing widgets on Pins, or pinned areas a widget would be if the layout was resized. It allows for both absolute and relative positioning. NPLayout is a nine patch layoyut for nine patch buttons where there are nine images used for each cell of a button widget. FlowLayout is based on the CSS3 FlexBox and supports anchor corners, horizontal and vertical alignment of widgets and flexible sizes and arrangements depended on a widget's PreferredSize. GridLayout supports a strict grid positioning and sizing mechanism that forms the widgets to the grid cells. ClassicMenuLayout is a GridLayout with extra frills and lets you create menus. RelativeLayout is probably my favorite layout and allows you to place relative locations for your widgets.
 
 
 
