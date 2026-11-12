@@ -102,7 +102,7 @@ Rectangle GridLayout::RequestWidgetArea(int widget_slot , int newx , int newy , 
 }
 ```
 
-
+This GridLayout function uses two helper functions, one (RequestWidgetRectangle) to get the proper rectangle and two (AdjustWidgetArea) to clip it to the inner area of the layout. Most layouts will be more or less about as complicated as this and many have already been done for you. Don't forget the key to a proper widget hierarchy, a layout is a widget and so is a widget handler. They can be added to another layout to nest layouts. Happy layout making!
 
 
 
