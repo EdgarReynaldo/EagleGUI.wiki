@@ -1,10 +1,10 @@
 ### Layout Intro ###
 
-Here we dive headfirst into understanding layouts and how they affect our widgets. Every [[WidgetHandler Tutorial]] has a root layout. We can add widgets directly to the WidgetHandler or the Layout we are using. WidgetHandlers default with a DumbLayout that merely holds positions of widgets. You have to set everything yourself, that's why it's called a DumbLayout.
+Here we dive headfirst into understanding layouts and how they affect our widgets. Every WidgetHandler [[WidgetHandler Tutorial]] has a root layout. We can add widgets directly to the WidgetHandler or the Layout we are using. WidgetHandlers default with a DumbLayout that merely holds positions of widgets. You have to set everything yourself, that's why it's called a DumbLayout.
 
 Our LayoutBase class is defined in [Eagle/Gui/Layout/Layout.hpp](https://github.com/EdgarReynaldo/EagleGUI/blob/master/include/Eagle/Gui/Layout/Layout.hpp) See the header for full details of what LayoutBase can do and what that means for the derived layout classes.
 
-We covered some of the methods of the Layout class in the [[WidgetHandler Tutorial]], specifically AddWidget, which adds the widget to the first unused slot in the layout or expands it by one if there are no unused slots. Here we discuss PlaceWidget, which also takes a parameter for the slot to place the widget in. To make slots available, call Resize with the maximum number of widgets to hold onto. You can also call RemoveWidget to remove a widget by its address, or ClearWidgets to remove them all. You may insert a widget into the layout as well using InsertWidget. InsertWidget takes a parameter for the slot to insert AFTER. EmptyWidgetSlot will empty a widget by address or slot and rearranges the widgets in the layout by moving them left one slot. Be aware this resizes your layout by -1. You can use EmptyWidgetSlot, and InsertWidget to dynamically resize your layout. Some times the order of the layout matters to the layout. Read more about the specific layouts in their headers. #include "Eagle.hpp" will include "Gui/Layouts.hpp" which includes all the layouts available in Eagle.
+We covered some of the methods of the Layout class in the [[WidgetHandler Tutorial]], specifically AddWidget, which adds the widget to the first unused slot in the layout or expands it by one if there are no unused slots. Here we discuss PlaceWidget, which also takes a parameter for the slot to place the widget in. To make slots available, call Resize with the maximum number of widgets to hold onto. You can also call RemoveWidget to remove a widget by its address, or ClearWidgets to remove them all. You may insert a widget into the layout as well using InsertWidget. InsertWidget takes a parameter for the slot to insert AFTER. EraseWidgetSlot will empty a widget by address or slot and rearranges the widgets in the layout by moving them left one slot. Be aware this resizes your layout by -1. You can use EraseWidgetSlot, and InsertWidget to dynamically resize your layout. Some times the order of the layout matters to the layout. Read more about the specific layouts in their headers. #include "Eagle.hpp" will include "Gui/Layouts.hpp" which includes all the layouts available in Eagle.
 
 To safely request a widget area from a layout use RequestWidgetArea. It will give you back the Rectangle it would place that widget in if it was added to the layout.
 
@@ -57,6 +57,57 @@ ScrollArea is a ScrollView with horizontal and vertical scroll bars.
 SimpleTable allows column and row based resizing of widgets in a simple table format.
 
 ### Creating Layouts ###
+
+Creating new layouts and widgets is fairly simple and straight forward. Inherit publicly from LayoutBase, WidgetBase, or the selected widget or layout class you wish to override in your new widget / layout. Remember if you inherit from LayoutBase or one of the layouts, you are already inheriting from WidgetBase, as every layout is also a widget. See the [[Widget Tutorial]] for the options available in the WidgetBase class to override or simply use as is. Here we cover the specifics of extending from the LayoutBase class. See [https://github.com/EdgarReynaldo/EagleGUI/blob/master/include/Eagle/Gui/Layout/Layout.hpp](Layout.hpp) for the Layout.hpp header file.
+
+There are a few functions you may be interested in overriding.
+```
+   /// Override and call if you need special storage
+   virtual void ReserveSlots(int nslots);
+```
+If you override ReserveSlots, make sure to call the ```LayoutBase::ReserveSlots``` in your overridden function. This allows you to reserve storage for anything your layout needs. ReserveSlots will be called when Resize is called so you don't need to do anything else to use this override.
+
+These two virtual functions allow you to override the behavior when a widget needs to be repositioned.
+
+```
+   /// Called automatically on reposition
+   virtual void RepositionAllChildren();
+   virtual void RepositionChild(int slot);
+```
+Define these two overrides and use them to reposition all or one of your widgets.
+
+```
+   ///< Virtual function for layouts to override as necessary, returns the area the layout would use for the widget
+   /*! Pass INT_MAX for a parameter if you don't care about the position or size
+    *  NOTE : These functions do NOT change the widget's area, they only return the area that the layout would give it
+    */
+   virtual Rectangle RequestWidgetArea(int widget_slot , int newx , int newy , int newwidth , int newheight);
+```
+This function is important. You can call it to request an area for a widget without changing its actual size and position. However, when you override this function the layout responds by setting each widget's size and position to that given by RequestWidgetArea. This function calculates the size and position of every widget passed to it given a particular slot in the layout.
+
+For instance here is ```GridLayout::RequestWidgetArea```'s implementation as an example of how to properly override this function.
+```
+Rectangle GridLayout::RequestWidgetArea(int widget_slot , int newx , int newy , int newwidth , int newheight) {
+   const WidgetBase* widget = GetWidget(widget_slot);
+   if (!widget) {
+      return BADRECTANGLE;
+   }
+   Rectangle cell_rect = RequestWidgetRectangle(widget_slot);
+   newx = cell_rect.X();
+   newy = cell_rect.Y();
+   newwidth = cell_rect.W();
+   newheight = cell_rect.H();
+   AdjustWidgetArea(widget , &newx , &newy , &newwidth , &newheight);
+   return Rectangle(newx , newy , newwidth , newheight);
+}
+```
+
+
+
+
+
+
+
 
 
 
