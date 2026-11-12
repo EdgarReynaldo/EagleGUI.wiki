@@ -50,7 +50,13 @@ ListBox uses a GridLayout with scrollers.
 
 TwoWaySplitter is a multi pane widget that holds two widgets and controls a sizing bar placed between them either horizontally or vertically.
 
+ScrollView allows you to show a view of a widget including images and other layouts.
 
+ScrollArea is a ScrollView with horizontal and vertical scroll bars.
+
+SimpleTable allows column and row based resizing of widgets in a simple table format.
+
+### Creating Layouts ###
 
 
 
