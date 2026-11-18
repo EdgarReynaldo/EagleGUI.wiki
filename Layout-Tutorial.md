@@ -26,6 +26,7 @@ Here is "Eagle/Layouts.hpp" :
 #include "Eagle/Gui/Layout/ScrollView.hpp"
 #include "Eagle/Gui/Layout/ScrollArea.hpp"
 #include "Eagle/Gui/Layout/SimpleTable.hpp"
+#include "Eagle/Gui/Layout/StickyLayout.hpp"
 
 ```
 All layouts derive from Layoutbase and support adding, resizing, and removing widgets. Not all layouts support repositioning or resizing of widgets though, it depends on how they handler their widgets.
@@ -55,6 +56,8 @@ ScrollView allows you to show a view of a widget including images and other layo
 ScrollArea is a ScrollView with horizontal and vertical scroll bars.
 
 SimpleTable allows column and row based resizing of widgets in a simple table format.
+
+StickyLayout allows you to use the StickyPosition class objects to 'stick' your widget onto another widget.
 
 ### Creating Layouts ###
 
